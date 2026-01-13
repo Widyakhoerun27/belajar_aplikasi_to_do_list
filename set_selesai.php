@@ -1,0 +1,15 @@
+<?php
+   //koneksi
+   include('koneksi.php');
+
+   //mengambil nilai dari parameter id
+   $id = $_GET['id'];
+
+   //perintah sql untuk set selesai
+   $sql= "update list set status_selesai=1 where id='$id'";
+   mysqli_query($koneksi, $sql)or die ("gagal sql");
+
+   //pindah halaman ke halaman index
+   header('location:index.php');
+
+?>
